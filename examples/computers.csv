@@ -1,0 +1,6 @@
+Name,Enabled,LastLogonDate,OperatingSystem,DistinguishedName,userAccountControl,PrimaryGroupID
+DC01$,True,12/22/2026 9:00:00 AM,Windows Server 2022 Standard,"CN=DC01,OU=Domain Controllers,DC=corp,DC=example",532480,516
+SQL01$,True,12/22/2026 9:00:00 AM,Windows Server 2019 Standard,"CN=SQL01,OU=Servers,DC=corp,DC=example",4096,515
+APP-OLD$,True,12/20/2026 9:00:00 AM,Windows Server 2012 R2 Standard,"CN=APP-OLD,OU=Servers,DC=corp,DC=example",528384,515
+LAB-PC07$,True,03/03/2026 9:00:00 AM,Windows 10 Pro,"CN=LAB-PC07,OU=Lab,DC=corp,DC=example",4096,515
+FIN-LT22$,True,12/21/2026 9:00:00 AM,Windows 11 Enterprise,"CN=FIN-LT22,OU=Laptops,DC=corp,DC=example",4096,515

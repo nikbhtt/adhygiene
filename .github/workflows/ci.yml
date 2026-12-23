@@ -1,0 +1,21 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Example exports are flagged
+        run: |
+          set +e
+          adhygiene examples/users.csv examples/computers.csv --now 2026-12-23 --md report.md
+          test $? -eq 1 || exit 1
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
